@@ -30,3 +30,31 @@ __pycache__/
 .ipynb_checkpoints/
 .vscode/
 
+# Fault mapping and other GIS inputs (never commit: unpublished mapping, data with redistribution limits)
+*.gpkg
+*.lpkx
+*.shp
+*.shx
+*.dbf
+*.prj
+*.cpg
+*.gdb/
+*.kml
+*.kmz
+*.geojson
+
+# Experiment outputs, patches and archives
+exp_*/
+patches_*/
+pilot_*/
+ugrc/
+ot_mosaic/
+*.tar
+*.tgz
+*.tar.gz
+*.safetensors
+
+# Documents that do not belong in the code repository
+*.pptx
+*.docx
+*.pdf

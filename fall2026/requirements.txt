@@ -1,0 +1,12 @@
+numpy
+scipy
+pandas
+matplotlib
+torch
+transformers
+rasterio
+geopandas
+shapely
+pyproj
+requests
+pysheds  # fp_audit.py only

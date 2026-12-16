@@ -1,6 +1,9 @@
 # Fault Detection with LiDAR DEM + Deep Learning
 
-Automated detection of active fault zones in California using high-resolution LiDAR DEMs and transformer-based semantic segmentation. Built for the [SCEC (Southern California Earthquake Center)](https://www.scec.org/) seismic hazard research project at SJSU under Professor Kim Blisniuk.
+> Earlier README of the first phase (Colab), kept for reference. The current work is described in [README.md](README.md).
+> Some files and links mentioned below are no longer in the repository or online.
+
+Automated detection of active fault zones in California using high-resolution LiDAR DEMs and transformer-based semantic segmentation. Built for a seismic hazard research project at SJSU under Professor Kim Blisniuk.
 
 🌐 **Live Dashboard**: [infser-88345939641.us-west2.run.app](https://infser-88345939641.us-west2.run.app/)
 
@@ -21,7 +24,7 @@ Automated detection of active fault zones in California using high-resolution Li
 
 ## 1. What This Is
 
-I'm working on two objectives from the SCEC research proposal:
+I'm working on two objectives from the research proposal:
 
 - **Objective 1B**: Detect fault zones from LiDAR-derived DEM (hillshade + slope) using a segmentation model
 - **Objective 1A**: Detect fault zones from HLS Sentinel-2 satellite imagery using Prithvi-EO-2.0

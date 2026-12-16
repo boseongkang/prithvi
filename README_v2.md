@@ -1,6 +1,9 @@
 # Fault Detection with LiDAR DEM + Deep Learning
 
-Automated detection of active fault zones in California using high-resolution LiDAR DEMs and transformer-based semantic segmentation. Built as part of the [SCEC (Southern California Earthquake Center)](https://www.scec.org/) seismic hazard research project at SJSU.
+> Earlier README of the second phase (DGX, six regions), kept for reference. The current work is described in [README.md](README.md).
+> Some files and links mentioned below are no longer in the repository or online.
+
+Automated detection of active fault zones in California using high-resolution LiDAR DEMs and transformer-based semantic segmentation. Built as part of a seismic hazard research project at SJSU.
 
 🌐 **Live Dashboard:** [prithvi-app-88345939641.us-west2.run.app](https://prithvi-app-88345939641.us-west2.run.app)
 
