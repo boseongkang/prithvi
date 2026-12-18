@@ -11,7 +11,7 @@ Figures written to <out dir> (English labels):
   04_channels_raw.png      the five input channels of the patch in physical units
   05_normalization.png     how slope becomes a number between 0 and 1 (1 to 99 percentile of the region), and what it does to low slopes
   06_profile.png           elevation and slope along a 200 m line across the mapped fault
-  07_target.png            the mapped line turned into the training target (Gaussian, sigma 3 px = 1.5 m)
+  07_target.png            the mapped line turned into the training target (line buffered 2.5 m, Gaussian blur with sigma 3 px, clipped to 1)
   08_input_tensor.png      the 5 x 512 x 512 array the network actually receives
   09_first_layer.png       first convolution: learned 7 x 7 filters on the slope channel and what each one responds to
   10_encoder_levels.png    encoder features at 2, 4, 8, 16 m cells (how the image shrinks while the channels grow)
@@ -296,25 +296,32 @@ axs[1].set_title("The scarp as a step in elevation (black) and a peak in slope (
 save(fig, "06_profile.png")
 
 # ---------------- 07 training target ----------------
-sig = 3
+# The patch scripts store the line buffered by 2.5 m (BUFFER_M in make_patches_utah_all.py), and the training code
+# blurs that band (train_dino_next.py: clip(mask) convolved with a Gaussian whose peak is 1, then clipped to 1).
+# Until 2026-12-16 this figure blurred a one pixel line instead, which gave a band about 6 m wide. The target the
+# model is trained on is the blur of the 5 m band: 1 out to about 5.5 m from the line, a band about 11 m wide.
+sig, BUF_M = 3, 2.5
 ker = torch.exp(-(torch.arange(-4 * sig, 4 * sig + 1, dtype=torch.float32) ** 2) / (2 * sig ** 2))
 k2 = torch.outer(ker, ker); k2 = (k2 / k2.max())[None, None]
-tgt = F.conv2d(torch.from_numpy(lines_pix.astype(np.float32))[None, None], k2, padding=4 * sig).clamp(0, 1)[0, 0].numpy()
-_tl = torch.zeros(1, 1, 101, 101); _tl[0, 0, 50, :] = 1
-tgt_line = F.conv2d(_tl, k2, padding=4 * sig).clamp(0, 1)[0, 0, :, 50].numpy()   # profile across a straight line
+band_pix = rasterize(((geom, 1) for geom in pos.geometry.buffer(BUF_M)), out_shape=(P, P), transform=wtr, dtype="uint8") > 0
+tgt = F.conv2d(torch.from_numpy(band_pix.astype(np.float32))[None, None], k2, padding=4 * sig).clamp(0, 1)[0, 0].numpy()
+nb = int(round(BUF_M / PX))                                                      # cells on each side of the line
+_tl = torch.zeros(1, 1, 121, 121); _tl[0, 0, 60 - nb:60 + nb + 1, :] = 1         # straight line through cell centres, buffered
+tgt_line = F.conv2d(_tl, k2, padding=4 * sig).clamp(0, 1)[0, 0, :, 60].numpy()   # profile across the band, index 60 = the line
 zr = slice(max(mr - 40, 0), mr + 40), slice(max(mc - 40, 0), mc + 40)
 fig, axs = plt.subplots(1, 3, figsize=(16, 5.2))
-axs[0].imshow(lines_pix, cmap="gray_r"); axs[0].set_title("mapped line burned into the 0.5 m grid (1 = fault)")
+axs[0].imshow(band_pix, cmap="gray_r"); axs[0].set_title(f"stored mask: mapped line buffered {BUF_M:g} m on the 0.5 m grid (1 = fault)", fontsize=10)
 im = axs[1].imshow(tgt, cmap="magma", vmin=0, vmax=1); plt.colorbar(im, ax=axs[1], fraction=0.046)
-prof_t = [float(tgt_line[50 + d_]) for d_ in range(0, 12)]
-half = next(d_ for d_ in range(12) if prof_t[d_] < 1) * PX
-axs[1].set_title(f"training target (as in the training code)\n1 within {half - PX:.1f} m, {prof_t[7]:.2f} at {7 * PX:.1f} m, {prof_t[9]:.2f} at {9 * PX:.1f} m", fontsize=10)
+prof_t = [float(tgt_line[60 + d_]) for d_ in range(0, 24)]
+one = max(d_ for d_ in range(24) if prof_t[d_] >= 0.999) * PX
+d1, d2 = int(round(one / PX)) + 1, int(round(one / PX)) + 2
+axs[1].set_title(f"training target (as in the training code)\n1 within {one:.1f} m of the line, {prof_t[d1]:.2f} at {d1 * PX:.1f} m, {prof_t[d2]:.2f} at {d2 * PX:.1f} m", fontsize=10)
 im = axs[2].imshow(tgt[zr], cmap="magma", vmin=0, vmax=1); plt.colorbar(im, ax=axs[2], fraction=0.046)
 axs[2].set_title("zoom: 40 m x 40 m")
 for ax in axs:
     ax.set_xticks([]); ax.set_yticks([])
-fig.suptitle("Mapped positions are uncertain by several metres, so the line is blurred. Because the kernel peak is 1 and neighbouring line cells add up, "
-             "the blur is clipped to a flat band about 6 m wide", fontsize=11)
+fig.suptitle("Mapped positions are uncertain by several metres, so the 5 m label band is blurred. Because the kernel peak is 1 and neighbouring cells add up, "
+             f"the blur is clipped to a flat band about {2 * one:.0f} m wide", fontsize=11)
 save(fig, "07_target.png")
 
 # ---------------- 08 input tensor ----------------

@@ -159,8 +159,10 @@ and 10 m became the standard tolerance.
 
 ## 10. Open issues found by reading the pipeline
 
-* **The training target is a flat band.** The target stays at 1 out to 3 m from the line, so the model is
-  trained to answer with a band about 6 m wide.
+* **The training target is a flat band.** The target stays at 1 out to about 5.5 m from the line (0.83 at
+  6.0 m, 0.34 at 6.5 m), so the model is trained to answer with a band about 11 m wide. Corrected in
+  December 2026: an earlier version of this note said 3 m and 6 m. That is the blur of a line one cell
+  wide, but the stored masks are bands 5 m wide (line buffered 2.5 m), and the trainer blurs those.
 * **Gentle slopes are compressed.** With linear scaling of slope, a scarp of 1° to 4° gets about one
   fifth of the contrast of a slope of 20° to 35°.
 * **The pretrained first layer is lost.** The ImageNet filters of the first convolution were placed on

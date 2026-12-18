@@ -2,7 +2,8 @@
 
 All scripts of the fall 2026 work, 94 files. They sit in one folder because the queue scripts call the
 others by name. The results and the reasoning behind each experiment are in [EXPERIMENTS.md](EXPERIMENTS.md),
-the summary in the [main README](../README.md).
+the summary in the [main README](../README.md). The order in which the scripts are run, from the download
+to the scored map, and the reason for every setting are in [HANDOVER.md](../HANDOVER.md).
 
 Every script starts with a docstring or a header comment that states its purpose, its usage and the
 environment variables it reads. Paths in those headers are relative to the working folder on the training
@@ -41,8 +42,8 @@ FIELD=MappingConstraint CLASSES="Well Constrained" python detection_figure.py \
     exp_ens_nohs3/utahC_prob.tif pilot_c/output_be.tif utah_ri280_10k.gpkg detection_utahC.png
 ```
 
-The channel rasters, the patches and the remaining steps are described in the headers of
-`make_channels.py`, `make_patches_utah_all.py` and `make_patches_california.py`.
+The channel rasters, the patches, the training and the scoring are described step by step, with the
+commands, in [HANDOVER.md](../HANDOVER.md).
 
 ## What needs unpublished data
 

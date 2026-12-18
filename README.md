@@ -14,6 +14,10 @@ This README covers the current work (fall 2026, folder [`fall2026/`](fall2026/))
 preserved in [README_v3.md](README_v3.md) (SegFormer on DGX, spring 2026), [README_v2.md](README_v2.md)
 and [README_v1.md](README_v1.md) (Colab).
 
+**To recreate the pipeline or to continue the project, start with [HANDOVER.md](HANDOVER.md).** It is one
+document on how the training patches are made and why, how the model is trained on them, and which
+commands run each step.
+
 ## Contents
 
 1. [Question](#1-question)
@@ -137,6 +141,7 @@ California).
 
 In the repository:
 
+* the handover document ([HANDOVER.md](HANDOVER.md)): patches, training and the commands to recreate them
 * every script of the fall 2026 work ([`fall2026/`](fall2026/), 94 files, indexed in
   [fall2026/README.md](fall2026/README.md))
 * the experiment record ([fall2026/EXPERIMENTS.md](fall2026/EXPERIMENTS.md))
@@ -171,6 +176,7 @@ prithvi/
   notebook/                 earlier U-Net and Prithvi notebooks
   results/, assets/         earlier figures
   index.html                earlier project page
+  HANDOVER.md               how the pipeline works and how to recreate it
   README.md                 this file
   README_v3.md              spring 2026 README (DGX, SegFormer)
   README_v2.md, README_v1.md  earlier READMEs
